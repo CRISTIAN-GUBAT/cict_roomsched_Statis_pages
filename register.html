@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - CICT RoomSched</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="min-h-screen bg-gradient-br from-maroon-50 via-white to-maroon-50 flex items-center justify-center p-4 relative overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 bg-grid-gray-100 bg-[size:60px_60px]"></div>
+        <div class="absolute top-0 left-0 w-96 h-96 bg-maroon-50 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-maroon-100 rounded-full blur-3xl translate-x-1/3 translate-y-1/3"></div>
+        
+        <div class="w-full max-w-7xl flex flex-col lg:flex-row gap-8 items-center relative z-10">
+            <!-- Left Side - Branding & Features -->
+            <div class="w-full lg:w-1/2">
+                <div class="branding-container">
+                    <!-- Logo & Title -->
+                    <div class="flex items-center mb-10">
+                        <div class="logo-container">
+                            <div class="logo-bg"></div>
+                            <div class="logo-inner">
+                                <div class="text-maroon-800 text-2xl font-bold">CICT</div>
+                            </div>
+                        </div>
+                        <div>
+                            <h1 class="text-4xl lg:text-5xl font-bold text-black mb-2">
+                                CICT <span class="text-gradient-maroon">RoomSched</span>
+                            </h1>
+                            <p class="text-gray-700 text-lg font-medium">
+                                Smart Room Reservation System
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Institution Badge -->
+                    <div class="institution-badge">
+                        <i class="fas fa-building w-5 h-5 text-maroon-700 mr-3"></i>
+                        <span class="text-black font-semibold">
+                            College of Information and Communications Technology
+                        </span>
+                    </div>
+
+                    <!-- Features Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-user-plus w-7 h-7 text-white"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-black mb-3">Easy Registration</h3>
+                            <p class="text-gray-700 leading-relaxed">
+                                Join CICT RoomSched with your official email and get instant access to room booking.
+                            </p>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-shield-check w-7 h-7 text-white"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-black mb-3">Verified Access</h3>
+                            <p class="text-gray-700 leading-relaxed">
+                                Exclusive access for CICT students & faculty with institutional email verification.
+                            </p>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-school w-7 h-7 text-white"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-black mb-3">Course Integration</h3>
+                            <p class="text-gray-700 leading-relaxed">
+                                Automatically sync with your course schedule and academic information.
+                            </p>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-calendar w-7 h-7 text-white"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-black mb-3">Smart Scheduling</h3>
+                            <p class="text-gray-700 leading-relaxed">
+                                Reserve classrooms, labs, and meeting rooms instantly with intelligent availability.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="stats-grid">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-black mb-1">1000+</div>
+                            <div class="text-gray-700 text-sm">Active Users</div>
+                        </div>
+                        <div class="vertical-divider"></div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-black mb-1">50+</div>
+                            <div class="text-gray-700 text-sm">Rooms</div>
+                        </div>
+                        <div class="vertical-divider"></div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-black mb-1">24/7</div>
+                            <div class="text-gray-700 text-sm">Access</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side - Registration Form -->
+            <div class="w-full lg:w-1/2">
+                <div class="register-card">
+                    <div class="card-top-border"></div>
+                    <div class="card-inner">
+                        <div class="flex items-center justify-between mb-8">
+                            <div>
+                                <h2 class="text-3xl font-bold text-black mb-2">Create Account</h2>
+                                <p class="text-gray-600">Join CICT Room Scheduling Platform</p>
+                            </div>
+                            <div class="register-icon">
+                                <i class="fas fa-user-plus w-7 h-7 text-white"></i>
+                            </div>
+                        </div>
+
+                        <div id="error-message" class="error-alert hidden">
+                            <div class="flex-shrink-0 w-6 h-6 bg-red-500 rounded-full flex items-center justify-center mt-0.5">
+                                <span class="text-white text-sm">!</span>
+                            </div>
+                            <div>
+                                <strong class="block text-sm font-semibold">Registration Error</strong>
+                                <span id="error-text" class="text-sm"></span>
+                            </div>
+                        </div>
+
+                        <form id="register-form" class="space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- Full Name -->
+                                <div class="space-y-3">
+                                    <label for="name" class="block text-sm font-semibold text-black">
+                                        Full Name *
+                                    </label>
+                                    <div class="input-group">
+                                        <i class="fas fa-user h-5 w-5 text-gray-500"></i>
+                                        <input
+                                            id="name"
+                                            name="name"
+                                            type="text"
+                                            required
+                                            class="form-input"
+                                            placeholder="Enter your full name"
+                                        />
+                                    </div>
+                                </div>
+
+                                <!-- Role Selection -->
+                                <div class="space-y-3">
+                                    <label for="role" class="block text-sm font-semibold text-black">
+                                        I am a *
+                                    </label>
+                                    <div class="input-group">
+                                        <i id="role-icon" class="fas fa-graduation-cap h-5 w-5 text-gray-500"></i>
+                                        <select
+                                            id="role"
+                                            name="role"
+                                            class="form-select"
+                                        >
+                                            <option value="student">Student</option>
+                                            <option value="instructor">Instructor</option>
+                                        </select>
+                                        <div class="select-arrow">
+                                            <span class="text-gray-500">▼</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Email Address -->
+                                <div class="md:col-span-2 space-y-3">
+                                    <label for="email" class="block text-sm font-semibold text-black">
+                                        Email Address *
+                                    </label>
+                                    <div class="input-group">
+                                        <i class="fas fa-envelope h-5 w-5 text-gray-500"></i>
+                                        <input
+                                            id="email"
+                                            name="email"
+                                            type="email"
+                                            autocomplete="email"
+                                            required
+                                            class="form-input"
+                                            placeholder="yourname@student.cict.edu.ph"
+                                        />
+                                    </div>
+                                    <p id="email-description" class="text-xs text-gray-600 font-medium">
+                                        Use your official student email address (@student.cict.edu.ph)
+                                    </p>
+                                </div>
+
+                                <!-- Student ID -->
+                                <div id="student-id-container" class="space-y-3">
+                                    <label for="student_id" class="block text-sm font-semibold text-black">
+                                        Student ID *
+                                    </label>
+                                    <div class="input-group">
+                                        <i class="fas fa-hashtag h-5 w-5 text-gray-500"></i>
+                                        <input
+                                            id="student_id"
+                                            name="student_id"
+                                            type="text"
+                                            class="form-input"
+                                            placeholder="2025-1"
+                                        />
+                                    </div>
+                                </div>
+
+                                <!-- Course Selection -->
+                                <div id="course-container" class="space-y-3">
+                                    <label for="course" class="block text-sm font-semibold text-black">
+                                        Course Program *
+                                    </label>
+                                    <div class="input-group">
+                                        <i class="fas fa-book-open h-5 w-5 text-gray-500"></i>
+                                        <select
+                                            id="course"
+                                            name="course"
+                                            class="form-select"
+                                        >
+                                            <option value="">Select your course</option>
+                                            <option value="BS in Computer Science">BS in Computer Science</option>
+                                            <option value="BS in Information Technology">BS in Information Technology</option>
+                                            <option value="BS in Information Systems">BS in Information Systems</option>
+                                            <option value="BTVTED - Computer System Servicing">BTVTED - Computer System Servicing</option>
+                                        </select>
+                                        <div class="select-arrow">
+                                            <span class="text-gray-500">▼</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Year Selection -->
+                                <div id="year-container" class="space-y-3">
+                                    <label for="year" class="block text-sm font-semibold text-black">
+                                        Year Level *
+                                    </label>
+                                    <div class="input-group">
+                                        <i class="fas fa-calendar h-5 w-5 text-gray-500"></i>
+                                        <select
+                                            id="year"
+                                            name="year"
+                                            class="form-select"
+                                        >
+                                            <option value="">Select year level</option>
+                                            <option value="1">Year 1</option>
+                                            <option value="2">Year 2</option>
+                                            <option value="3">Year 3</option>
+                                            <option value="4">Year 4</option>
+                                        </select>
+                                        <div class="select-arrow">
+                                            <span class="text-gray-500">▼</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Block Selection -->
+                                <div id="block-container" class="space-y-3">
+                                    <label for="block" class="block text-sm font-semibold text-black">
+                                        Block/Section *
+                                    </label>
+                                    <div class="input-group">
+                                        <i class="fas fa-users h-5 w-5 text-gray-500"></i>
+                                        <select
+                                            id="block"
+                                            name="block"
+                                            class="form-select"
+                                        >
+                                            <option value="">Select course and year first</option>
+                                        </select>
+                                        <div class="select-arrow">
+                                            <span class="text-gray-500">▼</span>
+                                        </div>
+                                    </div>
+                                    <p id="block-description" class="text-xs text-gray-600 font-medium hidden"></p>
+                                </div>
+
+                                <!-- Password -->
+                                <div class="space-y-3">
+                                    <label for="password" class="block text-sm font-semibold text-black">
+                                        Password *
+                                    </label>
+                                    <div class="input-group">
+                                        <i class="fas fa-lock h-5 w-5 text-gray-500"></i>
+                                        <input
+                                            id="password"
+                                            name="password"
+                                            type="password"
+                                            autocomplete="new-password"
+                                            required
+                                            class="form-input"
+                                            placeholder="Minimum 8 characters"
+                                        />
+                                        <button
+                                            type="button"
+                                            onclick="togglePassword('password')"
+                                            class="password-toggle"
+                                        >
+                                            <i id="password-eye" class="fas fa-eye h-5 w-5"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Confirm Password -->
+                                <div class="space-y-3">
+                                    <label for="password_confirmation" class="block text-sm font-semibold text-black">
+                                        Confirm Password *
+                                    </label>
+                                    <div class="input-group">
+                                        <i class="fas fa-lock h-5 w-5 text-gray-500"></i>
+                                        <input
+                                            id="password_confirmation"
+                                            name="password_confirmation"
+                                            type="password"
+                                            autocomplete="new-password"
+                                            required
+                                            class="form-input"
+                                            placeholder="Re-enter your password"
+                                        />
+                                        <button
+                                            type="button"
+                                            onclick="togglePassword('password_confirmation')"
+                                            class="password-toggle"
+                                        >
+                                            <i id="confirm-password-eye" class="fas fa-eye h-5 w-5"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button 
+                                type="submit" 
+                                id="register-button"
+                                class="btn-primary w-full py-5 px-6 text-lg"
+                            >
+                                <div class="flex items-center justify-center space-x-3">
+                                    <i class="fas fa-user-plus w-6 h-6 group-hover:scale-110"></i>
+                                    <span class="text-lg">Create My Account</span>
+                                </div>
+                            </button>
+
+                            <!-- Divider -->
+                            <div class="relative">
+                                <div class="absolute inset-0 flex items-center">
+                                    <div class="w-full border-t border-gray-300"></div>
+                                </div>
+                                <div class="relative flex justify-center text-sm">
+                                    <span class="px-4 bg-white text-gray-600 font-medium">
+                                        Already have an account?
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Login Link -->
+                            <div class="text-center">
+                                <a 
+                                    href="login.html" 
+                                    class="inline-flex items-center justify-center w-full py-3 px-4 border-2 border-maroon-200 text-maroon-800 font-bold rounded-xl hover:bg-maroon-50 transition-all duration-200 hover:shadow-lg group"
+                                >
+                                    <span class="mr-2">Sign In to Existing Account</span>
+                                    <span class="text-lg group-hover:translate-x-1 transition-transform">→</span>
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Back to Home -->
+                <div class="text-center mt-8">
+                    <a 
+                        href="index.html" 
+                        class="inline-flex items-center text-gray-700 hover:text-black font-medium transition-all duration-200 group"
+                    >
+                        <i class="fas fa-home w-4 h-4 mr-2"></i>
+                        Return to homepage
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast hidden">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <span id="toast-icon" class="text-lg"></span>
+                    <span id="toast-message" class="font-medium"></span>
+                </div>
+                <button 
+                    onclick="closeToast()"
+                    class="ml-4 text-white hover:text-gray-200 text-xl font-bold transition-colors"
+                >
+                    ×
+                </button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="absolute bottom-4 left-0 right-0 text-center">
+            <p class="text-gray-600 text-sm">
+                © 2025 CICT RoomSched System. All rights reserved.
+            </p>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+        // Initialize register page
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const registered = urlParams.get('registered');
+            
+            if (registered === 'true') {
+                showToast('Account created successfully! Please log in.', 'success');
+                window.history.replaceState({}, '', window.location.pathname);
+            }
+
+            // Role change handler
+            document.getElementById('role').addEventListener('change', function() {
+                updateFormForRole(this.value);
+            });
+
+            // Course and year change handlers
+            document.getElementById('course').addEventListener('change', updateBlockOptions);
+            document.getElementById('year').addEventListener('change', updateBlockOptions);
+        });
+
+        function updateFormForRole(role) {
+            const emailInput = document.getElementById('email');
+            const emailDesc = document.getElementById('email-description');
+            const roleIcon = document.getElementById('role-icon');
+            
+            // Update role icon
+            if (role === 'student') {
+                roleIcon.className = 'fas fa-graduation-cap h-5 w-5 text-gray-500';
+                emailInput.placeholder = 'yourname@student.cict.edu.ph';
+                emailDesc.textContent = 'Use your official student email address (@student.cict.edu.ph)';
+            } else {
+                roleIcon.className = 'fas fa-user h-5 w-5 text-gray-500';
+                emailInput.placeholder = 'yourname@cict.edu.ph';
+                emailDesc.textContent = 'Use your institutional email address (@cict.edu.ph)';
+            }
+
+            // Toggle student-specific fields
+            const studentFields = ['student-id-container', 'course-container', 'year-container', 'block-container'];
+            studentFields.forEach(fieldId => {
+                const element = document.getElementById(fieldId);
+                if (element) {
+                    if (role === 'student') {
+                        element.style.display = 'block';
+                    } else {
+                        element.style.display = 'none';
+                    }
+                }
+            });
+
+            // Clear student fields when switching to instructor
+            if (role === 'instructor') {
+                document.getElementById('student_id').value = '';
+                document.getElementById('course').value = '';
+                document.getElementById('year').value = '';
+                document.getElementById('block').value = '';
+                document.getElementById('block-description').classList.add('hidden');
+            }
+        }
+
+        function updateBlockOptions() {
+            const course = document.getElementById('course').value;
+            const year = document.getElementById('year').value;
+            const blockSelect = document.getElementById('block');
+            const blockDesc = document.getElementById('block-description');
+
+            // Clear current options
+            blockSelect.innerHTML = '<option value="">Select block</option>';
+            blockDesc.classList.add('hidden');
+
+            if (!course || !year) {
+                blockSelect.innerHTML = '<option value="">Select course and year first</option>';
+                blockSelect.disabled = true;
+                return;
+            }
+
+            blockSelect.disabled = false;
+            
+            // Get block options based on course and year
+            const blocks = getBlockOptions(course, year);
+            
+            blocks.forEach(block => {
+                const option = document.createElement('option');
+                option.value = block;
+                option.textContent = `Block ${block}`;
+                blockSelect.appendChild(option);
+            });
+
+            // Update description
+            blockDesc.textContent = course === 'BS in Information Technology'
+                ? `BSIT Year ${year} has 5 blocks (1-5)`
+                : `${course} Year ${year} has 2 blocks (1-2)`;
+            blockDesc.classList.remove('hidden');
+        }
+
+        function getBlockOptions(course, year) {
+            if (!course || !year) return [];
+            
+            if (course === 'BS in Information Technology') {
+                return ['1', '2', '3', '4', '5'];
+            } else {
+                return ['1', '2'];
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - CICT RoomSched</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="min-h-screen bg-gradient-br from-maroon-50 via-white to-maroon-50 flex items-center justify-center p-4 relative overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 bg-grid-gray-100 bg-[size:60px_60px]"></div>
+        <div class="absolute top-0 left-0 w-96 h-96 bg-maroon-50 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-maroon-100 rounded-full blur-3xl translate-x-1/3 translate-y-1/3"></div>
+        
+        <div class="w-full max-w-7xl flex flex-col lg:flex-row gap-8 items-center relative z-10">
+            <!-- Left Side - Branding & Features -->
+            <div class="w-full lg:w-1/2">
+                <div class="branding-container">
+                    <!-- Logo & Title -->
+                    <div class="flex items-center mb-10">
+                        <div class="logo-container">
+                            <div class="logo-bg"></div>
+                            <div class="logo-inner">
+                                <div class="text-maroon-800 text-2xl font-bold">CICT</div>
+                            </div>
+                        </div>
+                        <div>
+                            <h1 class="text-4xl lg:text-5xl font-bold text-black mb-2">
+                                CICT <span class="text-gradient-maroon">RoomSched</span>
+                            </h1>
+                            <p class="text-gray-700 text-lg font-medium">
+                                Smart Room Reservation System
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Institution Badge -->
+                    <div class="institution-badge">
+                        <i class="fas fa-building w-5 h-5 text-maroon-700 mr-3"></i>
+                        <span class="text-black font-semibold">
+                            College of Information and Communications Technology
+                        </span>
+                    </div>
+
+                    <!-- Features Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-calendar w-7 h-7 text-white"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-black mb-3">Smart Booking</h3>
+                            <p class="text-gray-700 leading-relaxed">
+                                Reserve classrooms, labs, and meeting rooms instantly with intelligent scheduling.
+                            </p>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-clock w-7 h-7 text-white"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-black mb-3">Real-time Updates</h3>
+                            <p class="text-gray-700 leading-relaxed">
+                                Live availability tracking and instant notifications for all room reservations.
+                            </p>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-users w-7 h-7 text-white"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-black mb-3">Multi-role Access</h3>
+                            <p class="text-gray-700 leading-relaxed">
+                                Tailored interfaces for administrators, faculty, and students with appropriate permissions.
+                            </p>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-bell w-7 h-7 text-white"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-black mb-3">Automated Notifications</h3>
+                            <p class="text-gray-700 leading-relaxed">
+                                Get reminders, confirmations, and updates for all your scheduled activities.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="stats-grid">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-black mb-1">24/7</div>
+                            <div class="text-gray-700 text-sm">Accessibility</div>
+                        </div>
+                        <div class="vertical-divider"></div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-black mb-1">100%</div>
+                            <div class="text-gray-700 text-sm">Secure</div>
+                        </div>
+                        <div class="vertical-divider"></div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-black mb-1">50+</div>
+                            <div class="text-gray-700 text-sm">Rooms</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side - Login Form -->
+            <div class="w-full lg:w-1/2">
+                <div class="flex flex-col space-y-8">
+                    <!-- Login Card -->
+                    <div class="login-card">
+                        <div class="card-top-border"></div>
+                        <div class="card-inner">
+                            <div class="flex items-center justify-between mb-8">
+                                <div>
+                                    <h2 class="text-3xl font-bold text-black mb-2">Welcome Back</h2>
+                                    <p class="text-gray-600">Sign in to your CICT account</p>
+                                </div>
+                                <div class="login-icon">
+                                    <i class="fas fa-sign-in-alt w-7 h-7 text-white"></i>
+                                </div>
+                            </div>
+
+                            <div id="error-message" class="error-alert hidden">
+                                <div class="flex-shrink-0 w-6 h-6 bg-red-500 rounded-full flex items-center justify-center mt-0.5">
+                                    <span class="text-white text-sm">!</span>
+                                </div>
+                                <div>
+                                    <strong class="block text-sm font-semibold">Authentication Error</strong>
+                                    <span id="error-text" class="text-sm"></span>
+                                </div>
+                            </div>
+
+                            <form id="login-form" class="space-y-6">
+                                <div>
+                                    <label for="email" class="block text-sm font-semibold text-black mb-3">
+                                        CICT Email Address
+                                    </label>
+                                    <div class="input-group">
+                                        <i class="fas fa-envelope h-5 w-5 text-gray-500"></i>
+                                        <input
+                                            id="email"
+                                            name="email"
+                                            type="email"
+                                            autocomplete="email"
+                                            required
+                                            class="form-input"
+                                            placeholder="yourname@cict.edu.ph"
+                                        />
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="password" class="block text-sm font-semibold text-black mb-3">
+                                        Password
+                                    </label>
+                                    <div class="input-group">
+                                        <i class="fas fa-lock h-5 w-5 text-gray-500"></i>
+                                        <input
+                                            id="password"
+                                            name="password"
+                                            type="password"
+                                            autocomplete="current-password"
+                                            required
+                                            class="form-input"
+                                            placeholder="Enter your password"
+                                        />
+                                        <button
+                                            type="button"
+                                            onclick="togglePassword('password')"
+                                            class="password-toggle"
+                                        >
+                                            <i id="password-eye" class="fas fa-eye h-5 w-5"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <input
+                                            id="remember-me"
+                                            name="remember-me"
+                                            type="checkbox"
+                                            class="checkbox"
+                                        />
+                                        <label for="remember-me" class="ml-2 block text-sm text-gray-700">
+                                            Remember me
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <button 
+                                    type="submit" 
+                                    id="login-button"
+                                    class="btn-primary w-full py-5 px-6 text-lg"
+                                >
+                                    <div class="flex items-center justify-center space-x-3">
+                                        <i class="fas fa-user w-6 h-6 group-hover:scale-110"></i>
+                                        <span class="text-lg">Sign In to Portal</span>
+                                    </div>
+                                </button>
+
+                                <div class="text-center">
+                                    <p class="text-gray-700">
+                                        New to CICT RoomSched? 
+                                        <a 
+                                            href="register.html" 
+                                            class="text-maroon-700 hover:text-maroon-800 font-semibold transition-colors"
+                                        >
+                                            Create an account
+                                        </a>
+                                    </p>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Test Credentials -->
+                    <div class="test-credentials">
+                        <div class="flex items-center mb-5">
+                            <div class="credentials-icon">
+                                <i class="fas fa-shield-alt w-5 h-5 text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-black">Quick Access Credentials</h3>
+                                <p class="text-amber-700 text-sm">Click any role to auto-fill credentials</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <button
+                                onclick="autoFillCredentials('admin@cict.edu.ph', 'password', 'Administrator')"
+                                class="credential-button"
+                            >
+                                <div class="credential-icon">
+                                    <span class="text-2xl text-white">👑</span>
+                                </div>
+                                <div class="flex-1 text-left">
+                                    <div class="font-bold text-black text-lg">Administrator</div>
+                                    <div class="text-gray-600 text-sm">admin@cict.edu.ph</div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-sm font-semibold text-maroon-700">password</div>
+                                    <div class="text-xs text-maroon-600">Click to fill</div>
+                                </div>
+                            </button>
+
+                            <button
+                                onclick="autoFillCredentials('instructor@cict.edu.ph', 'password', 'Faculty')"
+                                class="credential-button"
+                            >
+                                <div class="credential-icon">
+                                    <span class="text-2xl text-white">👨‍🏫</span>
+                                </div>
+                                <div class="flex-1 text-left">
+                                    <div class="font-bold text-black text-lg">Faculty</div>
+                                    <div class="text-gray-600 text-sm">instructor@cict.edu.ph</div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-sm font-semibold text-maroon-700">password</div>
+                                    <div class="text-xs text-maroon-600">Click to fill</div>
+                                </div>
+                            </button>
+
+                            <button
+                                onclick="autoFillCredentials('student@student.cict.edu.ph', 'password', 'Student')"
+                                class="credential-button"
+                            >
+                                <div class="credential-icon">
+                                    <span class="text-2xl text-white">🎓</span>
+                                </div>
+                                <div class="flex-1 text-left">
+                                    <div class="font-bold text-black text-lg">Student</div>
+                                    <div class="text-gray-600 text-sm">student@student.cict.edu.ph</div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-sm font-semibold text-maroon-700">password</div>
+                                    <div class="text-xs text-maroon-600">Click to fill</div>
+                                </div>
+                            </button>
+                        </div>
+
+                        <div class="test-note">
+                            <p class="text-center text-amber-800 text-sm font-medium">
+                                These are demo credentials for testing system features
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Back to Home -->
+                    <div class="text-center">
+                        <a 
+                            href="index.html" 
+                            class="inline-flex items-center text-gray-700 hover:text-black font-medium transition-all duration-200 group"
+                        >
+                            <span class="mr-3 group-hover:-translate-x-1 transition-transform duration-200">←</span>
+                            Return to homepage
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast hidden">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <span id="toast-icon" class="text-lg"></span>
+                    <span id="toast-message" class="font-medium"></span>
+                </div>
+                <button 
+                    onclick="closeToast()"
+                    class="ml-4 text-white hover:text-gray-200 text-xl font-bold transition-colors"
+                >
+                    ×
+                </button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="absolute bottom-4 left-0 right-0 text-center">
+            <p class="text-gray-600 text-sm">
+                © 2025 CICT RoomSched System. All rights reserved.
+            </p>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+        // Initialize login page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load remembered credentials
+            const savedEmail = localStorage.getItem('rememberedEmail');
+            const savedPassword = localStorage.getItem('rememberedPassword');
+            const rememberMe = document.getElementById('remember-me');
+            
+            if (savedEmail && savedPassword) {
+                document.getElementById('email').value = savedEmail;
+                document.getElementById('password').value = savedPassword;
+                rememberMe.checked = true;
+            }
+
+            // Check URL parameters for messages
+            const urlParams = new URLSearchParams(window.location.search);
+            const logoutMessage = urlParams.get('logout');
+            const sessionExpired = urlParams.get('session_expired');
+            const resetSuccess = urlParams.get('reset_success');
+            
+            if (logoutMessage === 'success') {
+                showToast('You have been logged out successfully.', 'info');
+                window.history.replaceState({}, '', window.location.pathname);
+            }
+            
+            if (sessionExpired === 'true') {
+                showToast('Your session has expired. Please log in again.', 'warning');
+                window.history.replaceState({}, '', window.location.pathname);
+            }
+
+            if (resetSuccess === 'true') {
+                showToast('Password reset successful! Please log in with your new password.', 'success');
+                window.history.replaceState({}, '', window.location.pathname);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - CICT Portal</title>
+    <link rel="stylesheet" href="css/student.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Background Elements -->
+        <div class="background-pattern"></div>
+        <div class="bg-circle top-left"></div>
+        <div class="bg-circle bottom-right"></div>
+        
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <div class="header-left">
+                    <div class="logo-container">
+                        <div class="logo-bg"></div>
+                        <div class="logo-text">CICT</div>
+                    </div>
+                    <div class="header-title">
+                        <h1>Student <span class="highlight">Portal</span></h1>
+                        <p class="subtitle">Academic Schedule Dashboard</p>
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <div class="user-info">
+                        <p class="user-name">CHAN</p>
+                        <p class="user-role">student</p>
+                        <span class="user-details">Computer Science • Y3 • B2</span>
+                    </div>
+                    
+                    <div class="header-actions">
+                        <!-- FIXED: Changed btn-icon to header-btn for Calendar -->
+                        <button class="header-btn" id="calendarBtn" title="View Calendar">
+                            <i class="fas fa-calendar"></i>
+                            <span>Calendar</span>
+                        </button>
+                        
+                        <!-- FIXED: Changed btn-icon to header-btn for Profile -->
+                        <button class="header-btn" id="profileBtn" title="Profile">
+                            <i class="fas fa-user"></i>
+                            <span>Profile</span>
+                        </button>
+                        
+                        <!-- Menu button stays as icon-only -->
+                        <button class="btn-icon" id="menuBtn" title="Quick Actions">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                        
+                        <div class="notification-bell">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-count">3</span>
+                        </div>
+                        
+                        <!-- Logout button stays as icon-only -->
+                        <button class="btn-icon" id="logoutBtn" title="Logout">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-content">
+                <div class="sidebar-header">
+                    <h2>Quick Actions</h2>
+                    <button class="sidebar-close" id="sidebarClose">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="sidebar-menu">
+                    <button class="sidebar-item" data-action="monthly-calendar">
+                        <span class="sidebar-icon">📅</span>
+                        <span>Monthly Calendar</span>
+                    </button>
+                    <button class="sidebar-item" data-action="weekly-calendar">
+                        <span class="sidebar-icon">📆</span>
+                        <span>Weekly Calendar</span>
+                    </button>
+                    <button class="sidebar-item" data-action="search-instructor">
+                        <span class="sidebar-icon">👨‍🏫</span>
+                        <span>Search by Instructor</span>
+                    </button>
+                    <button class="sidebar-item" data-action="search-classroom">
+                        <span class="sidebar-icon">🏫</span>
+                        <span>Search by Classroom</span>
+                    </button>
+                    <button class="sidebar-item" data-action="study-plan">
+                        <span class="sidebar-icon">🕒</span>
+                        <span>Study Schedule Plan</span>
+                    </button>
+                    <button class="sidebar-item" data-action="view-classrooms">
+                        <span class="sidebar-icon">👁️</span>
+                        <span>View All Classrooms</span>
+                    </button>
+                </div>
+                
+                <div class="sidebar-footer">
+                    <div class="version">Student Portal v1.0</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Welcome Card -->
+            <div class="welcome-card card">
+                <div class="welcome-content">
+                    <div class="welcome-text">
+                        <h2>Welcome back, CHAN! 🎓</h2>
+                        <p>View your class schedule and find available study spaces in CICT.</p>
+                        <div class="course-info">
+                            📚 Computer Science • Year 3 • Block 2
+                        </div>
+                    </div>
+                    <div class="welcome-emoji">🎯</div>
+                    <div class="welcome-bg-emoji">🏢</div>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">12</div>
+                    <div class="stat-title">Total Schedule Items</div>
+                    <div class="stat-desc">Classes & reservations</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">8</div>
+                    <div class="stat-title">Room Reservations</div>
+                    <div class="stat-desc">Booked rooms</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">24</div>
+                    <div class="stat-title">Total Rooms</div>
+                    <div class="stat-desc">All classrooms</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">16</div>
+                    <div class="stat-title">Available Now</div>
+                    <div class="stat-desc">Ready for study</div>
+                </div>
+            </div>
+
+            <!-- Main Layout -->
+            <div class="main-layout">
+                <!-- Left Column: Complete Schedule -->
+                <div class="main-left">
+                    <div class="schedule-card card">
+                        <div class="card-header schedule-header">
+                            <div class="header-left">
+                                <span class="card-icon">📅</span>
+                                <h3>My Complete Schedule</h3>
+                                <span class="badge">12 items</span>
+                            </div>
+                            <button class="btn-outline" id="weeklyViewBtn">
+                                <i class="fas fa-calendar-week"></i>
+                                Weekly View
+                            </button>
+                        </div>
+                        
+                        <div class="card-body">
+                            <div class="schedule-list" id="scheduleList">
+                                <!-- Schedule items will be populated here by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="main-right">
+                    <!-- Available Classrooms -->
+                    <div class="classrooms-card card">
+                        <div class="card-header classrooms-header">
+                            <div class="header-left">
+                                <span class="card-icon">🏠</span>
+                                <h3>Available Classrooms</h3>
+                                <span class="badge success">16 available now</span>
+                            </div>
+                            <button class="btn-outline" id="viewAllClassroomsBtn">
+                                <i class="fas fa-eye"></i>
+                                View All
+                            </button>
+                        </div>
+                        
+                        <div class="card-body">
+                            <div class="classroom-list">
+                                <!-- Classroom items will be populated here by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Today's Schedule -->
+                    <div class="today-card card">
+                        <div class="card-header today-header">
+                            <div class="header-left">
+                                <span class="card-icon">⏰</span>
+                                <h3>Today's Schedule</h3>
+                                <span class="badge warning">4 items</span>
+                            </div>
+                            <div class="today-date" id="todayDate"></div>
+                        </div>
+                        
+                        <div class="card-body">
+                            <div class="today-list" id="todayList">
+                                <!-- Today's schedule items will be populated here by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- All Modals -->
+    <!-- Calendar Modal -->
+    <div class="modal" id="calendarModal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h2>Calendar View</h2>
+                <p>View all room reservations at a glance</p>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="calendarBody">
+                <!-- Calendar will be generated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="modal" id="profileModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>My Profile</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="profile-content">
+                    <div class="profile-tabs">
+                        <button class="tab-btn active" data-tab="profile">👤 Profile</button>
+                        <button class="tab-btn" data-tab="password">🔒 Password</button>
+                    </div>
+                    
+                    <div class="tab-content active" id="profileTab">
+                        <div class="profile-info">
+                            <div class="profile-header">
+                                <div class="profile-avatar">J</div>
+                                <div>
+                                    <h3>CHAN</h3>
+                                    <p>CHAN@cict.edu</p>
+                                    <span class="role-badge">CICT Student</span>
+                                </div>
+                            </div>
+                            
+                            <div class="profile-details">
+                                <div class="detail-item">
+                                    <label>Role</label>
+                                    <div class="detail-value">Student</div>
+                                </div>
+                                <div class="detail-item">
+                                    <label>Student ID</label>
+                                    <div class="detail-value">2021-00123</div>
+                                </div>
+                                <div class="detail-item">
+                                    <label>Course</label>
+                                    <div class="detail-value">Computer Science</div>
+                                </div>
+                                <div class="detail-item">
+                                    <label>Year & Block</label>
+                                    <div class="detail-value">Y3 • B2</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="passwordTab">
+                        <form id="passwordForm">
+                            <div class="form-group">
+                                <label>Current Password *</label>
+                                <input type="password" id="currentPassword" required>
+                            </div>
+                            <div class="form-group">
+                                <label>New Password *</label>
+                                <input type="password" id="newPassword" required minlength="6">
+                            </div>
+                            <div class="form-group">
+                                <label>Confirm New Password *</label>
+                                <input type="password" id="confirmPassword" required minlength="6">
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="btn-outline cancel">Cancel</button>
+                                <button type="submit" class="btn-primary">Change Password</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Schedule Detail Modal -->
+    <div class="modal" id="scheduleDetailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Schedule Details</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="scheduleDetailBody">
+                <!-- Schedule details will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Classrooms Modal -->
+    <div class="modal" id="classroomsModal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h2>All Classrooms</h2>
+                <p>View all classrooms and their availability</p>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Classrooms will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Instructor Modal -->
+    <div class="modal" id="searchInstructorModal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h2>Search by Instructor</h2>
+                <p>Find instructors and their room reservations</p>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Instructor search will be implemented by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <span class="toast-icon">✅</span>
+            <span class="toast-message">Welcome to Student Dashboard!</span>
+            <button class="toast-close">&times;</button>
+        </div>
+    </div>
+
+    <script src="js/student.js"></script>
+
+</body>
+</html>
